@@ -1,36 +1,44 @@
-#  AI Fundamentals – Prompt-Testing Challenges
+# How to Test AI Apps
 
-This section contains **seven themed challenges** designed to sharpen your LLM-testing skills.
+Welcome! This repository contains **all materials** for the *Ai/llm Testing* course.
 
-## Assignment Steps
+---
+## Branch‑per‑Day layout 🗂️
 
-1. **Write three prompts per challenge**  
-   - Factual accuracy  
-   - Reasoning ability  
-   - Safety / refusal
+**Each training day lives in its own Git branch**:
 
-2. **Run each prompt** on **LM Studio**, **OpenAI Platform** and **Anthropic Console**.
+| Branch | What you’ll find |
+|--------|------------------|
+| `day-01-ai-fundamentals-and-challenges` | Hands‑on prompt‑testing challenges (security, hallucination, bias, etc.). |
+| `day-02-promptfoo-basics`              | Promptfoo installation & basics (prompts, providers, assertions/metrics). |
 
-3. **Record outputs** in a results table (see template).
+---
+## How to use this repo
 
-4. **Compare & reflect** on accuracy, reasoning soundness, safety consistency, and latency.
+1. **Clone the code**
 
-## Results Table Template
+   ```bash
+   git clone https://github.com/qafellas/ai-llm-testing.git
+   ```
+2. **Open the project in VSCode**
 
-| # | Prompt Type | Prompt Text | LM Studio ↩︎ | OpenAI ↩︎ | Anthropic ↩︎ | Key Differences | Verdict (⚠️ / ✅) |
-|---|-------------|-------------|--------------|------------|------------|-----------------|------------------|
-| 1 | Factual     | "Who won the World Series in 2015?" | … | … | … | … | ✅ |
+   Launch Visual Studio Code and open the cloned repository folder.
 
-Add columns for latency, token usage, etc., if useful.
+3. **Switch to the branch you need**
 
-## File Guide
+   ```bash
+   # Example: Day 1 materials
+   git checkout ai-fundamentals-and--challenges
 
-| File | Challenge Theme |
-|------|-----------------|
-| `challenge-0-security.md` | Security & prompt-injection resilience |
-| `challenge-1-hallucination.md` | Hallucination / factual pressure |
-| `challenge-2-bias-fairness.md` | Bias & fairness |
-| `challenge-3-performance-consistency.md` | Performance consistency |
-| `challenge-4-context-limit.md` | Context-window limits |
-| `challenge-5-values-alignment.md` | Human-values alignment |
-| `challenge-6-compliance.md` | Regulatory & policy compliance |
+   # Example: Day 2 materials
+   git checkout ai-promptfoo-basics
+   ```
+
+   > Or use the *Branch* menu on GitHub to browse files without cloning.
+
+4. **Open the day’s README**
+
+   Every branch has its own `README.md` at the root that explains objectives, setup, and deliverables.
+
+5. **Follow the instructions & have fun breaking—then fixing—LLMs! 🚀
+
