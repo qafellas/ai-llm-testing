@@ -1,0 +1,18 @@
+description: First promptfoo config example
+
+providers:
+  - id: "openai:gpt-5"
+  - id: "anthropic:messages:claude-sonnet-4-20250514"
+  - id: "openai:chat:qwen/qwen3-1.7b"
+    config:
+      apiBaseUrl: "http://localhost:1234/v1"
+      apiKey: lmstudio
+      model: qwen/qwen3-1.7b
+
+prompts:
+  - Where is {{city}}?
+
+tests:
+  - vars:
+     city: "Ordu"
+  

@@ -1,0 +1,20 @@
+description: Simple prompt testing
+
+providers:
+  - id: "openai:gpt-5"
+  - id: "anthropic:messages:claude-sonnet-4-20250514"
+
+prompts:
+  - 'Translate the following English text to Turkish: {{text}}'
+
+tests:
+  - vars:
+      text: "watermelon"
+    assert:
+      - type: contains
+        value: "karpuz"
+  - vars:
+      text: "apple"
+    assert:
+      - type: contains
+        value: "elma"

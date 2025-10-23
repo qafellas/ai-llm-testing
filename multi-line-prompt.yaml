@@ -1,0 +1,14 @@
+description: Multi-line prompt testing
+
+providers:
+  - id: "openai:gpt-5"
+  - id: "anthropic:messages:claude-sonnet-4-20250514"
+
+prompts:
+  - |-
+    What is the sentiment of the following?
+    {{sentence}}
+
+tests:
+  - vars:
+      sentence: "I am mad at you."
