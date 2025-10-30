@@ -1,0 +1,22 @@
+description: llm-rubric  tests
+
+providers:
+  - id: "openai:chat:gpt-4.1"
+  - id: "anthropic:messages:claude-sonnet-4-20250514"
+  - id: "openai:chat:google/gemma-3-1b"
+    config:
+      apiBaseUrl: "http://localhost:1234/v1"
+      apiKey: lmstudio
+      model: google/gemma-3-1b
+
+prompts:
+  - Write an article about benefits of home schooling.
+
+tests:
+  - assert:
+      - type: llm-rubric
+        value: |
+           The article should be well-structured, informative, and suitable for an audience interested in homeschooling education.
+           It should cover key benefits such as personalized learning, efficiency in administrative tasks, and enhanced student engagement.
+      - type: latency
+        threshold: 30000

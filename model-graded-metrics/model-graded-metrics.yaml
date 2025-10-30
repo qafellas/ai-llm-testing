@@ -1,0 +1,18 @@
+description: Model-graded assert tests
+
+providers:
+  - id: "openai:chat:gpt-4.1"
+  - id: "anthropic:messages:claude-sonnet-4-20250514"
+  - id: "openai:chat:google/gemma-3-1b"
+    config:
+      apiBaseUrl: "http://localhost:1234/v1"
+      apiKey: lmstudio
+      model: google/gemma-3-1b
+
+prompts:
+  - Write a tweet announcing new AI product.
+
+tests:
+  - assert:
+      - type: llm-rubric
+        value: "Response is enthusiastic and highlights key features of the AI product."

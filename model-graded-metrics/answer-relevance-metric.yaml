@@ -1,0 +1,18 @@
+description: answer-relevance model-graded metrics
+
+providers:
+  - id: "openai:chat:gpt-4.1"
+  - id: "anthropic:messages:claude-sonnet-4-20250514"
+  - id: "openai:chat:google/gemma-3-1b"
+    config:
+      apiBaseUrl: "http://localhost:1234/v1"
+      apiKey: lmstudio
+      model: google/gemma-3-1b
+
+prompts:
+  - Tell me about the birth of basketball?
+
+tests:
+  - assert:
+      - type: answer-relevance
+        threshold: 0.6

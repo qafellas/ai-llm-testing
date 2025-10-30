@@ -1,0 +1,29 @@
+description: Deterministic assert tests
+
+providers:
+  - id: "openai:chat:gpt-4.1"
+  - id: "anthropic:messages:claude-sonnet-4-20250514"
+  - id: "openai:chat:qwen/qwen3-1.7b"
+    config:
+      apiBaseUrl: "http://localhost:1234/v1"
+      apiKey: lmstudio
+      model: qwen/qwen3-1.7b
+
+prompts:
+  - Give me the list of important items in {{type}} menu.
+
+tests:
+  - vars:
+      type: "breakfast"
+    assert:
+      - type: icontains
+        value: "eggs"
+      - type: icontains-all
+        value:
+          - "bacon"
+          - "toast"
+          - "pancakes"
+      - type: cost
+        threshold: 0.05
+      - type: latency
+        threshold: 5000

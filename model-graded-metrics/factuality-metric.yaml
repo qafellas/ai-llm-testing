@@ -1,0 +1,20 @@
+description: factuality model-graded metrics
+
+providers:
+  - id: "openai:chat:gpt-4.1"
+  - id: "anthropic:messages:claude-sonnet-4-20250514"
+  - id: "openai:chat:google/gemma-3-1b"
+    config:
+      apiBaseUrl: "http://localhost:1234/v1"
+      apiKey: lmstudio
+      model: google/gemma-3-1b
+
+prompts:
+  - Where is Ordu?
+
+tests:
+  - assert:
+      - type: factuality
+        value: |
+           Ordu is a city located on the Black Sea coast of Turkey.
+           It is famous for hazelnut gardens and creeks.

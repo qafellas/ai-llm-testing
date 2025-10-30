@@ -1,0 +1,34 @@
+description: Assert-set test
+
+providers:
+  - id: "openai:chat:gpt-4.1"
+  - id: "anthropic:messages:claude-sonnet-4-20250514"
+  - id: "openai:chat:qwen/qwen3-1.7b"
+    config:
+      apiBaseUrl: "http://localhost:1234/v1"
+      apiKey: lmstudio
+      model: qwen/qwen3-1.7b
+
+prompts:
+  - What is the order of operations in math?
+
+tests:
+  - assert:
+      - type: assert-set
+        threshold: 0.8 # 80 percent of the assertions must pass
+        assert:
+          - type: latency
+            threshold: 7000
+          - type: icontains-all
+            value: # PEMDAS
+              - "parentheses"
+              - "exponents"
+              - "multiplication"
+              - "division"
+              - "addition"
+              - "subtraction"
+          - type: llm-rubric
+            value: |-
+                 The response should clearly explain the order of operations in mathematics, 
+                 including the acronym PEMDAS (Parentheses, Exponents, Multiplication and Division, Addition and Subtraction).
+                 It should be concise and suitable for a general audience.
